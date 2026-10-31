@@ -2,10 +2,13 @@ package univ.master.gcommerce.services;
 
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.stereotype.Service;
+import univ.master.gcommerce.dtos.ProduitDTO;
 import univ.master.gcommerce.entities.Produit;
 import univ.master.gcommerce.repositories.ProduitRepository;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class ProduitService {
@@ -21,7 +24,16 @@ public class ProduitService {
         return produitRepository.save(produit);
     }
 
-    public List<Produit> getAllProduits() {
-        return produitRepository.findAll();
+    public List<ProduitDTO> getAllProduits() {
+        return produitRepository.findAll().stream().map(Produit::toDTO).toList();
+    }
+
+    public Produit getProduitById(UUID id) {
+        return produitRepository.findById(id).orElse(null);
+    }
+
+    public boolean deleteProduitById(UUID id) {
+        produitRepository.deleteById(id);
+        return !produitRepository.existsById(id);
     }
 }

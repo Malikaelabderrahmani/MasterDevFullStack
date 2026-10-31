@@ -1,12 +1,10 @@
 package univ.master.gcommerce.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import univ.master.gcommerce.dtos.ProduitDTO;
 
 import java.util.UUID;
 
@@ -24,6 +22,14 @@ public class Produit {
     private int quantite; //mm on fait public ca va pas marcher
     //class bean : les membres non public, les getters et les setters, consrtucteur pas defaut
     //jackson : la biblio qui fait la transormation entre json et objet java
+
+    @ManyToOne()
+    Categorie categorie;
+
+    public ProduitDTO toDTO()
+    {
+        return new ProduitDTO(id, designation, prix, quantite, categorie.toDTO());
+    }
 
 //    public String getNom() {
 //        return nom;

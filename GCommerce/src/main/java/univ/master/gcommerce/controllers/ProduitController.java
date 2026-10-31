@@ -3,12 +3,14 @@ package univ.master.gcommerce.controllers;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.web.bind.annotation.*;
+import univ.master.gcommerce.dtos.ProduitDTO;
 import univ.master.gcommerce.entities.Produit;
 import univ.master.gcommerce.repositories.ProduitRepository;
 import univ.master.gcommerce.services.ProduitService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -66,21 +68,21 @@ public class ProduitController {
 
     @Operation(description = "Renvoyer tout les produits")
     @GetMapping("produits")
-    public List<Produit> getAllProduits()
+    public List<ProduitDTO> getAllProduits()
     {
         return produitService.getAllProduits();
     }
 
     @GetMapping("produits/{id}")
-    public Produit getProduitById(@PathVariable UUID id)
+    public ProduitDTO getProduitById(@PathVariable UUID id)
     {
-        return new Produit();
+        return produitService.getProduitById(id).toDTO();
     }
 
     @DeleteMapping("produits/{id}")
     public boolean deleteProduit(@PathVariable UUID id)
     {
-        return true;
+        return produitService.deleteProduitById(id);
     }
 
 }
