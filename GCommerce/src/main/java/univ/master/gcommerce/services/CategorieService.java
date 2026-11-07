@@ -38,11 +38,15 @@ public class CategorieService {
     }
 
     public List<ProduitDTO> getAllProduits(String nomcat) {
-        Categorie categorie = categorieRepository.findCategorieByNom(nomcat);
-        //stream en un flux pour appliquer une transfomation quelconque
-        //map applique une transfomation a chaque elemeent de stream
-        return categorie.getProduits().stream().map(Produit::toDTO).toList();
+//        Categorie categorie = categorieRepository.findCategorieByNom(nomcat);
+//        //stream en un flux pour appliquer une transfomation quelconque
+//        //map applique une transfomation a chaque elemeent de stream
+//        return categorie.getProduits().stream().map(Produit::toDTO).toList();
+          return produitRepository.findByCategorieNom(nomcat).stream().map(Produit::toDTO).toList();
+          //avec n miniscule Categorienom il va penser que tout cela un attribut de produit
     }
+
+
 
     public boolean deleteCategorieById(Long id) {
         categorieRepository.deleteById(id);

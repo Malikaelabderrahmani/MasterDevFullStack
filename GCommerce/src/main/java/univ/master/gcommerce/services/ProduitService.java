@@ -1,8 +1,12 @@
 package univ.master.gcommerce.services;
 
 import io.swagger.v3.oas.annotations.Parameter;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import univ.master.gcommerce.dtos.ProduitDTO;
+import univ.master.gcommerce.entities.CategorieStats;
 import univ.master.gcommerce.entities.Produit;
 import univ.master.gcommerce.repositories.ProduitRepository;
 
@@ -24,8 +28,9 @@ public class ProduitService {
         return produitRepository.save(produit);
     }
 
-    public List<ProduitDTO> getAllProduits() {
-        return produitRepository.findAll().stream().map(Produit::toDTO).toList();
+    public Page<Produit> getAllProduits(int page, int size) {
+        PageRequest pagination = PageRequest.of(page, size, Sort.by("designation").ascending());
+        return produitRepository.findAll(pagination);
     }
 
     public Produit getProduitById(UUID id) {
@@ -35,5 +40,9 @@ public class ProduitService {
     public boolean deleteProduitById(UUID id) {
         produitRepository.deleteById(id);
         return !produitRepository.existsById(id);
+    }
+
+    public List<CategorieStats> compterProduitsParCategorie() {
+        return produitRepository.compterProduitsParCategorie();
     }
 }
